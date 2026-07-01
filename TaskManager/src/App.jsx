@@ -30,11 +30,13 @@ function App() {
 
   return (
     <>
-     <h1>Task Management</h1>
+     <h1>Learning Playwright</h1>
 
     <section >
-    <input type="text" placeholder="Enter a task"  value={task} onChange={(e) => setTask(e.target.value)}/>
-    <button onClick={handleAddTask} >+</button>
+    <input type="text" placeholder="Enter a task"  
+    data-testid="task-input"
+    value={task} onChange={(e) => setTask(e.target.value)}  />
+    <button  data-testid="add-task-btn" onClick={handleAddTask} >+</button>
     </section>
 
     <section id="listOfTasks" >
@@ -47,6 +49,7 @@ function App() {
         
         {/* Delete Button */}
         <button 
+         data-testid={`delete-task-${index}`}
           onClick={() => handleDeleteTask(index)} 
           style={{ marginLeft: '10px'}}
         >
